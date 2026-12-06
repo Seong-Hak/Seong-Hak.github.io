@@ -135,6 +135,20 @@ section.blk .wrap{position:relative;z-index:1}
 @media (max-width:520px){.behind{gap:8px}.behind div{padding:14px 12px}.behind b{font-size:23px}.behind span{font-size:12.5px}}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 @media (max-width:980px){.case{grid-template-columns:minmax(0,1fr)}}
+/* case steps: 기획안 → 스토리보드 → 영상 → BEHIND */
+.step{margin-bottom:clamp(28px,3.5vw,44px)}
+.step-lab{margin-bottom:14px}
+.lab .hint{font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:8px}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.lab.b{color:#8E96FF}
+.plan dt{font-size:13px;font-weight:800;color:#8E96FF;margin-bottom:6px}
+.plan dd{margin:0;font-size:15px;line-height:1.6;word-break:keep-all}
+.board{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 8px;margin-top:0}
+.board a{flex:0 0 auto;scroll-snap-align:start;text-decoration:none;color:var(--muted);font-size:13px}
+.board img{display:block;height:clamp(240px,34vw,440px);width:auto;border-radius:10px;border:1px solid var(--line);background:#000}
+.board span{display:block;margin-top:8px}
+@media (max-width:640px){.plan{grid-template-columns:minmax(0,1fr)}.board img{height:300px}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -255,12 +269,15 @@ button.card{padding:0}
   <div class="wrap">
     <div class="sec-h"><div><div class="lab o" id="caseLab"></div><h2 id="caseTitle"></h2></div>
       <div class="tabs" id="caseTabs" role="tablist" aria-label="케이스 선택"></div></div>
+    <div class="step" id="planBox"><div class="lab b">01 · 기획안</div><dl class="plan" id="plan"></dl></div>
+    <div class="step" id="boardBox"><div class="lab b">02 · 스토리보드 <span class="hint">옆으로 넘기기 · 누르면 크게</span></div><div class="board" id="board"></div></div>
+    <div class="lab b step-lab">03 · 완성 영상</div>
     <div class="case">
       <button class="big" id="caseVideo" type="button"></button>
       <div>
         <h3 id="caseHead"></h3>
         <dl class="kv" id="caseRows"></dl>
-        <div class="lab o" style="margin-top:32px">BEHIND</div>
+        <div class="lab o" style="margin-top:32px">04 · BEHIND</div>
         <div class="behind" id="behind"></div>
         <div class="acts"><button class="pill" id="nextCase" type="button">다음 케이스 →</button><a class="pill solid" href="#contact">연락하기</a></div>
       </div>
@@ -360,6 +377,12 @@ button.card{padding:0}
     document.getElementById('caseHead').innerHTML=C.headline;
     document.getElementById('caseRows').innerHTML=C.rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
     document.getElementById('behind').innerHTML=C.behind.map(function(b){return '<div><b class="num">'+esc(b[0])+'</b><span>'+esc(b[1])+'</span></div>'}).join('');
+    var P=C.plan||[], B=C.board||[];
+    document.getElementById('planBox').hidden=!P.length;
+    document.getElementById('plan').innerHTML=P.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
+    document.getElementById('boardBox').hidden=!B.length;
+    document.getElementById('board').innerHTML=B.map(function(b){return '<a href="'+esc(b[0])+'" target="_blank" rel="noopener"><img src="'+esc(b[0])+'" alt="'+esc(b[1])+'" loading="lazy"><span>'+esc(b[1])+'</span></a>'}).join('');
+    document.getElementById('board').scrollLeft=0;
     cv.innerHTML='<img src="'+thumb(f.youtube,'maxresdefault')+'" onerror="this.src=\''+thumb(f.youtube)+'\'" alt=""><span class="play" aria-hidden="true"></span><span class="cap">본편 재생</span>';
     cv.setAttribute('aria-label',f.title+' 재생');
     cv.onclick=function(){cv.innerHTML+='<iframe class="frame" src="'+embed(f.youtube)+'" title="'+esc(f.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';cv.onclick=null;};
