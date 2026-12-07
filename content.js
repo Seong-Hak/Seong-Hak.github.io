@@ -136,8 +136,9 @@ window.SITE = {
     ["2026.05 – 2026.12", "그린AI캠퍼스평생교육원", "AI 기반 실무형 3D 영상크리에이터 과정", "수료"]
   ],
 
-  tools: ["Premiere Pro", "After Effects", "Cinema 4D", "Photoshop", "Illustrator"],
-  aiTools: ["Midjourney", "Kling", "Higgsfield"],
+  // 툴 숙련도: 3 = 능숙(주력) · 2 = 실무 · 1 = 기초. 진할수록 잘 쓰는 툴로 표시됩니다.
+  tools: [["Premiere Pro", 3], ["After Effects", 3], ["Photoshop", 2], ["Cinema 4D", 1], ["Illustrator", 1]],
+  aiTools: [["Midjourney", 2], ["Kling", 2], ["Higgsfield", 2]],
 
   // 시작점 · 빽투더케이스
   startChannel: "https://www.youtube.com/channel/UCCNezCurhYM7E8IBLOJBI5A/shorts"

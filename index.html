@@ -185,7 +185,17 @@ section.blk .wrap{position:relative;z-index:1}
 .tlist .d{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding-top:3px}
 .tlist b{font-weight:700}
 .tlist small{display:block;color:var(--muted);font-size:15px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px;border-top:1px solid var(--line-2);padding-top:24px}
+.tools{margin-top:28px;border-top:1px solid var(--line-2);padding-top:24px}
+.tools .g{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools .g+.lab{margin-top:18px;display:block}
+.skill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.skill.ai{background:var(--blue);border-color:var(--blue)}
+.skill.l2{opacity:.72}.skill.l1{opacity:.45}
+.skill .lv{display:inline-flex;gap:3px}
+.skill .lv i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}
+.skill .lv i.on{opacity:1}
+.skill small{font-size:12px;font-weight:600;opacity:.8}
+.legend{font-size:13px;color:var(--muted);margin-top:14px}
 .start{border:1px solid var(--line);background:var(--faint);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
 .start .th{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .start .th img{width:100%;border-radius:4px;display:block}
@@ -465,7 +475,9 @@ button.card{padding:0}
 
   // about
   document.getElementById('career').innerHTML=S.career.map(function(c){return '<div class="row"><span class="d num">'+esc(c[0])+'</span><div><b>'+esc(c[1])+'</b> · '+esc(c[2])+'<small>'+esc(c[3])+'</small></div></div>'}).join('');
-  document.getElementById('tools').innerHTML=S.tools.map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+S.aiTools.map(function(t){return '<span class="chip b">'+esc(t)+'</span>'}).join('');
+  var LV=['','기초','실무','능숙'];
+  function skills(list,ai){return list.slice().sort(function(a,b){return b[1]-a[1]}).map(function(t){var l=t[1],d='';for(var k=1;k<=3;k++)d+='<i'+(k<=l?' class="on"':'')+'></i>';return '<span class="skill l'+l+(ai?' ai':'')+'">'+esc(t[0])+'<span class="lv" aria-hidden="true">'+d+'</span><small>'+LV[l]+'</small></span>'}).join('');}
+  document.getElementById('tools').innerHTML='<span class="lab">편집 · 디자인</span><div class="g">'+skills(S.tools)+'</div><span class="lab">AI 영상 · 이미지</span><div class="g">'+skills(S.aiTools,true)+'</div><p class="legend">진할수록 자주 쓰고 잘 다루는 툴 · ●●● 능숙 · ●●○ 실무 · ●○○ 기초</p>';
   document.getElementById('startLink').href=S.startChannel;
 
   // contact
