@@ -157,6 +157,29 @@ section.blk .wrap{position:relative;z-index:1}
 .brief b{color:#8E96FF;font-size:13px;font-weight:800;margin-right:10px}
 @media (max-width:520px){.brief{padding:14px}.brief .pill{width:100%;justify-content:center;text-align:center}}
 
+/* hero v2: 글 + 사진 */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-grid .headline{text-align:left;padding-bottom:clamp(8px,2vw,32px)}
+.hero-grid .headline h1{font-size:clamp(44px,8.4vw,150px)}
+.hstats{display:flex;gap:clamp(24px,4vw,56px);margin-top:clamp(24px,3vw,40px);padding-top:20px;border-top:1px solid var(--line-2)}
+.hstats b{display:block;font-size:clamp(26px,2.4vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.hstats span{font-size:14px;color:var(--muted)}
+.hero-photo{position:relative;aspect-ratio:4/5;max-height:min(520px,62vh);justify-self:end;width:100%;max-width:420px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,rgba(47,59,221,.95),var(--ink) 72%)}
+.hero-photo img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:94%;width:auto;max-width:none}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .headline h1{font-size:clamp(44px,14vw,120px)}.hero-photo{max-width:420px;width:100%}}
+
+/* 소개 v2 */
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+.intro-grid h2{font-size:clamp(32px,3.6vw,56px);font-weight:900;line-height:1.2}
+.intro-grid .tlist,.intro-grid .tools{margin-top:0;border-top:0;padding-top:0}
+.ib+.ib{margin-top:32px;padding-top:26px;border-top:1px solid var(--line-2)}
+.ib>.lab{display:block;margin-bottom:16px}
+.ib[hidden]+.ib{margin-top:0;padding-top:0;border-top:0}
+@media (max-width:900px){.intro-grid{grid-template-columns:minmax(0,1fr)}}
+.selfv{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#000;overflow:hidden;margin-top:clamp(24px,3vw,40px);box-shadow:0 0 90px rgba(244,90,56,.25);cursor:pointer;padding:0}
+.selfv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.selfv .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
 /* section number · toc · self */
 .sn{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin-bottom:18px}
 .sn b{color:var(--white);margin-right:8px}
@@ -255,19 +278,22 @@ button.card{padding:0}
   </div>
 </nav>
 
-<header class="hero" id="top" data-toc="인트로" data-desc="아이디어에서 업로드까지">
+<header class="hero" id="top" data-toc="인트로" data-desc="PORTFOLIO · 사진 · 슬로건">
   <div class="glow g-b" style="width:min(900px,90vw);height:520px;left:50%;top:44%;transform:translateX(-50%);opacity:.75"></div>
   <div class="glow g-b" style="width:min(600px,70vw);height:340px;left:50%;top:0;transform:translateX(-50%);opacity:.35"></div>
   <div class="glow g-o" style="width:min(1400px,120vw);height:90px;left:50%;top:clamp(520px,56vw,700px);transform:translateX(-50%);opacity:.55;filter:blur(70px)"></div>
   <div class="wrap">
-    <div class="hero-top">
-      <div class="stat"><div class="arc"></div><div><b class="num" id="workCount">4작품</b><span>기획부터 완성까지</span><em></em></div></div>
+    <div class="hero-grid">
       <div class="headline">
         <div class="eyebrow">콘텐츠 PD 김성학</div>
         <h1>PORT<span class="o">FOLIO</span></h1>
         <p class="slogan">GREED IS BEST</p>
+        <div class="hstats">
+          <div><b class="num" id="workCount">4작품</b><span>기획부터 완성까지</span></div>
+          <div><b class="num">36편</b><span>쇼츠 채널 1인 운영 경험</span></div>
+        </div>
       </div>
-      <div class="stat r"><div><b class="num">36편</b><span>쇼츠 채널 1인 운영 경험</span><em></em></div><div class="arc"></div></div>
+      <div class="hero-photo"><img src="assets/photo.webp" alt="김성학 프로필 사진"></div>
     </div>
 
     <div class="panel" aria-label="편집 툴 화면으로 구성한 작품 요약">
@@ -291,17 +317,20 @@ button.card{padding:0}
   </div>
 </header>
 
-<section class="blk" id="intro" data-toc="소개" data-desc="사진 · 한 줄 소개 · 연락처 · 툴">
+<section class="blk" id="intro" data-toc="소개" data-desc="소개글 · 학력 · 경력 · 프로그램">
   <div class="glow g-b" style="width:1000px;height:780px;left:-260px;top:-220px;opacity:.45"></div>
   <div class="wrap">
     <div class="sn"></div>
-    <div class="about">
-      <div class="photo"><img src="assets/photo.webp" alt="김성학 프로필 사진"></div>
+    <div class="intro-grid">
       <div>
-        <h2>콘텐츠 PD <span class="o">김성학</span></h2>
+        <h2>콘텐츠 PD<br><span class="o">김성학</span></h2>
         <p class="lead">기획부터 편집, 업로드까지 한 편을 끝까지 책임집니다.</p>
         <dl class="kv"><dt>이메일</dt><dd><a class="mailto" id="introMail" href="#"></a></dd><dt>채널</dt><dd><a id="introChannel" href="#" target="_blank" rel="noopener">빽투더케이스 ↗</a></dd></dl>
-        <div class="tools" id="tools"></div>
+      </div>
+      <div>
+        <div class="ib" id="eduBox"><span class="lab o">학력</span><div class="tlist" id="edu"></div></div>
+        <div class="ib"><span class="lab o">경력 · 이력</span><div class="tlist" id="career"></div></div>
+        <div class="ib"><span class="lab o">프로그램 사용 능력</span><div class="tools" id="tools"></div></div>
       </div>
     </div>
   </div>
@@ -314,17 +343,17 @@ button.card{padding:0}
   </div>
 </section>
 
-<section class="blk" id="self" data-toc="자기소개" data-desc="커머스 MD에서 콘텐츠 PD로">
+<section class="blk" id="self" data-toc="자기소개" data-desc="자기소개 영상 · 강점 3개">
   <div class="glow g-o" style="width:900px;height:560px;right:-260px;top:-160px;opacity:.25"></div>
   <div class="wrap">
     <div class="sn"></div>
     <h2 class="self-h">커머스 MD로 콘텐츠를 만들다,<br>콘텐츠 PD로 방향을 정했습니다.</h2>
+    <div id="selfVideoBox"></div>
     <div class="pros">
       <div><b>01</b><h3>한 편을 끝까지</h3><p>네 작품 모두 기획부터 편집·완성까지 혼자 만들었습니다.</p></div>
       <div><b>02</b><h3>데이터로 기획</h3><p>쇼츠 36편을 운영하며 썸네일을 통일해 중앙 조회수를 660에서 2,000으로 올렸습니다.</p></div>
       <div><b>03</b><h3>사람과 일정 조율</h3><p>인플루언서 공동구매에서 브랜드·인플루언서 일정을 맞췄습니다.</p></div>
     </div>
-    <div class="tlist" id="career"></div>
   </div>
 </section>
 
@@ -477,6 +506,12 @@ button.card{padding:0}
   document.getElementById('tocList').innerHTML=secs.map(function(el,k){return '<li><a href="#'+el.id+'"><span class="n num">'+pad(k+1)+'</span><span class="t">'+esc(el.dataset.toc)+'</span><span class="d">'+esc(el.dataset.desc||'')+'</span></a></li>'}).join('');
   var im=document.getElementById('introMail');im.textContent=S.email;im.href='mailto:'+S.email;
   document.getElementById('introChannel').href=S.startChannel;
+
+  // 학력 · 자기소개 영상
+  var ED=S.education||[];
+  document.getElementById('eduBox').hidden=!ED.length;
+  document.getElementById('edu').innerHTML=ED.map(function(c){return '<div class="row"><span class="d num">'+esc(c[0])+'</span><div><b>'+esc(c[1])+'</b>'+(c[2]?' · '+esc(c[2]):'')+(c[3]?'<small>'+esc(c[3])+'</small>':'')+'</div></div>'}).join('');
+  if(S.selfVideo){var sv=document.getElementById('selfVideoBox');sv.innerHTML='<button type="button" class="selfv" aria-label="자기소개 영상 재생"><img src="'+thumb(S.selfVideo,'maxresdefault')+'" onerror="this.src=\''+thumb(S.selfVideo)+'\'" alt=""><span class="play" aria-hidden="true"></span></button>';sv.firstChild.onclick=function(){open(S.selfVideo)};}
 
   // about
   document.getElementById('career').innerHTML=S.career.map(function(c){return '<div class="row"><span class="d num">'+esc(c[0])+'</span><div><b>'+esc(c[1])+'</b> · '+esc(c[2])+'<small>'+esc(c[3])+'</small></div></div>'}).join('');
