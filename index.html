@@ -306,7 +306,7 @@ button.card{padding:0}
       <div>
         <h2>CONTENT PD<br><span class="o">SUNGHAK KIM</span></h2>
         <p class="lead">기획부터 편집, 업로드까지 한 편을 끝까지 책임집니다.</p>
-        <dl class="kv"><dt>이메일</dt><dd><a class="mailto" id="introMail" href="#"></a></dd><dt>채널</dt><dd><a id="introChannel" href="#" target="_blank" rel="noopener">빽투더케이스 ↗</a></dd></dl>
+        <dl class="kv"><dt>이메일</dt><dd><a class="mailto" id="introMail" href="#"></a></dd><dt id="phoneDt">연락처</dt><dd id="phoneDd"><a class="mailto" id="introPhone" href="#"></a></dd><dt>채널</dt><dd><a id="introChannel" href="#" target="_blank" rel="noopener">빽투더케이스 ↗</a></dd></dl>
       </div>
       <div>
         <div class="ib" id="eduBox"><span class="lab o">학력</span><div class="tlist" id="edu"></div></div>
@@ -369,7 +369,7 @@ button.card{padding:0}
         <dl class="kv" id="caseRows"></dl>
         <div class="lab o" style="margin-top:32px">04 · BEHIND</div>
         <div class="behind" id="behind"></div>
-        <div class="acts"><button class="pill" id="nextCase" type="button">다음 케이스 →</button><a class="pill solid" href="#contact">연락하기</a></div>
+        <div class="acts"><button class="pill" id="nextCase" type="button">다음 케이스 →</button></div>
       </div>
     </div>
   </div>
@@ -486,12 +486,13 @@ button.card{padding:0}
   secs.forEach(function(el,k){var n=el.querySelector('.sn');if(n)n.innerHTML='<b class="num">'+pad(k+1)+'</b>'+esc(el.dataset.toc);});
   document.getElementById('tocList').innerHTML=secs.map(function(el,k){return '<li><a href="#'+el.id+'"><span class="n num">'+pad(k+1)+'</span><span class="t">'+esc(el.dataset.toc)+'</span><span class="d">'+esc(el.dataset.desc||'')+'</span></a></li>'}).join('');
   var im=document.getElementById('introMail');im.textContent=S.email;im.href='mailto:'+S.email;
+  var ip=document.getElementById('introPhone');if(S.phone){ip.textContent=S.phone;ip.href='tel:'+S.phone.replace(/[^0-9+]/g,'');}else{document.getElementById('phoneDt').hidden=document.getElementById('phoneDd').hidden=true;}
   document.getElementById('introChannel').href=S.startChannel;
 
   // 학력 · 자기소개 영상
   var ED=S.education||[];
   document.getElementById('eduBox').hidden=!ED.length;
-  document.getElementById('edu').innerHTML=ED.map(function(c){return '<div class="row"><span class="d num">'+esc(c[0])+'</span><div><b>'+esc(c[1])+'</b>'+(c[2]?' · '+esc(c[2]):'')+(c[3]?'<small>'+esc(c[3])+'</small>':'')+'</div></div>'}).join('');
+  document.getElementById('edu').innerHTML=ED.map(function(c){return '<div class="row"><span class="d num">'+esc(c[0]||'')+'</span><div><b>'+esc(c[1])+'</b>'+(c[2]?' · '+esc(c[2]):'')+(c[3]?'<small>'+esc(c[3])+'</small>':'')+'</div></div>'}).join('');
   if(S.selfVideo){var sv=document.getElementById('selfVideoBox');sv.innerHTML='<button type="button" class="selfv" aria-label="자기소개 영상 재생"><img src="'+thumb(S.selfVideo,'maxresdefault')+'" onerror="this.src=\''+thumb(S.selfVideo)+'\'" alt=""><span class="play" aria-hidden="true"></span></button>';sv.firstChild.onclick=function(){open(S.selfVideo)};}
 
   // about
