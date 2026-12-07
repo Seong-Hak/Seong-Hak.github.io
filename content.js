@@ -137,7 +137,7 @@ window.SITE = {
   ],
 
   // 툴 숙련도: 3 = 능숙(주력) · 2 = 실무 · 1 = 기초. 진할수록 잘 쓰는 툴로 표시됩니다.
-  tools: [["Premiere Pro", 3], ["After Effects", 3], ["Photoshop", 2], ["Cinema 4D", 1], ["Illustrator", 1]],
+  tools: [["Premiere Pro", 3], ["After Effects", 3], ["Photoshop", 3], ["Illustrator", 2], ["Cinema 4D", 1]],
   aiTools: [["Midjourney", 2], ["Kling", 2], ["Higgsfield", 2]],
 
   // 시작점 · 빽투더케이스
