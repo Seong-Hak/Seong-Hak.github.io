@@ -37,22 +37,12 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.035em}
 .glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
 .g-b{background:var(--blue)} .g-o{background:var(--orange)}
 
-/* nav */
+/* top safe area + buttons */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--ink)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(12,9,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:.03em;text-decoration:none}
-.logo i{display:inline-flex;align-items:center;gap:3px}
-.logo i b{display:block;width:3px;border-radius:2px;background:var(--white)}
-.menu{display:flex;gap:40px;font-size:15px}
-.menu a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
-.menu a:hover,.menu a.on{color:var(--white);border-bottom-color:var(--orange)}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line-2);background:transparent;color:var(--white);cursor:pointer;font-family:inherit;white-space:nowrap}
 .pill.solid{background:var(--white);color:var(--ink);border-color:var(--white)}
 .pill:hover{border-color:var(--white)}
 .pill.solid:hover{background:transparent;color:var(--white)}
-@media (max-width:760px){.menu{display:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(56px,9vw,110px)}
@@ -268,15 +258,6 @@ button.card{padding:0}
 </style>
 </head>
 <body>
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="맨 위로"><i aria-hidden="true"><b style="height:8px"></b><b style="height:16px"></b><b style="height:22px"></b><b style="height:12px"></b></i>SUNGHAK KIM</a>
-    <div class="menu">
-      <a href="#intro" data-s="intro">소개</a><a href="#works" data-s="works">작품</a><a href="#case" data-s="case">기획안</a><a href="#shorts" data-s="shorts">숏폼</a>
-    </div>
-    <a class="pill solid" href="#contact">연락하기</a>
-  </div>
-</nav>
 
 <header class="hero" id="top" data-toc="인트로" data-desc="PORTFOLIO · 사진 · 슬로건">
   <div class="glow g-b" style="width:min(900px,90vw);height:520px;left:50%;top:44%;transform:translateX(-50%);opacity:.75"></div>
@@ -529,12 +510,9 @@ button.card{padding:0}
     try{navigator.clipboard.writeText(S.email).then(function(){toast.textContent='이메일 주소를 복사했습니다.';},fallback);}catch(e){fallback();}
   };
 
-  // wave + nav
+  // wave
   var wv=document.getElementById('wave');
   for(var i=0;i<70;i++){var e=document.createElement('i');e.style.height=(8+Math.abs(Math.sin(i*0.7)*Math.cos(i*0.23))*48)+'px';if(i>48)e.style.opacity='.35';wv.appendChild(e);}
-  var nav=document.getElementById('nav'),links=[].slice.call(document.querySelectorAll('.menu a'));
-  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>10);var cur='';['intro','self','works','case','shorts'].forEach(function(id){var s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<160)cur=id;});links.forEach(function(a){a.classList.toggle('on',a.dataset.s===cur);});}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
