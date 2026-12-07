@@ -61,6 +61,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .headline{text-align:center}
 .headline h1{font-size:clamp(52px,8.6vw,124px);font-weight:900;line-height:1.08}
 .headline p{margin-top:22px;font-size:clamp(16px,1.5vw,21px);color:var(--muted)}
+.headline h1{font-size:clamp(44px,11.5vw,176px);letter-spacing:-.04em;line-height:.95}
+.eyebrow{font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:.18em;color:var(--muted);margin-bottom:18px}
+.headline .slogan{margin-top:20px;font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--white);opacity:.75;letter-spacing:.02em}
 .stat{display:flex;align-items:center;gap:14px}
 .stat.r{justify-content:flex-end;text-align:right}
 .stat .arc{width:28px;height:86px;border:2px solid rgba(255,255,255,.35);border-radius:50%;flex:none}
@@ -260,8 +263,9 @@ button.card{padding:0}
     <div class="hero-top">
       <div class="stat"><div class="arc"></div><div><b class="num" id="workCount">4작품</b><span>기획부터 완성까지</span><em></em></div></div>
       <div class="headline">
-        <h1>아이디어에서<br><span class="o">업로드까지.</span></h1>
-        <p>기획부터 편집, 업로드까지 한 편을 끝까지 책임지는<br>콘텐츠 PD 성학입니다.</p>
+        <div class="eyebrow">콘텐츠 PD 김성학</div>
+        <h1>PORT<span class="o">FOLIO</span></h1>
+        <p class="slogan">아이디어에서 업로드까지.</p>
       </div>
       <div class="stat r"><div><b class="num">36편</b><span>쇼츠 채널 1인 운영 경험</span><em></em></div><div class="arc"></div></div>
     </div>
